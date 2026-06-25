@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farever Resource Hub</title>
+
+<style>
+:root{
+    --bg:#0b0f14;
+    --panel:#131922;
+    --panel-hover:#192231;
+    --border:#273244;
+    --text:#edf2f7;
+    --muted:#93a4b8;
+    --accent:#5ea8ff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Segoe UI,sans-serif;
+}
+
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:320px;
+    background:#10161f;
+    border-right:1px solid var(--border);
+    padding:24px;
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:24px;
+}
+
+.timer-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+}
+
+.timer-label{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--muted);
+}
+
+.timer{
+    font-size:48px;
+    font-weight:700;
+    color:var(--accent);
+    margin:12px 0;
+}
+
+.next-reset{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.info{
+    margin-top:20px;
+    color:var(--muted);
+    line-height:1.6;
+    font-size:14px;
+}
+
+/* Main */
+
+.main{
+    flex:1;
+    padding:32px;
+}
+
+.header{
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.header p{
+    color:var(--muted);
+}
+
+/* Cards */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.section-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    transition:.2s;
+}
+
+.section-card:hover{
+    background:var(--panel-hover);
+    border-color:var(--accent);
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.card-title{
+    font-size:20px;
+    font-weight:700;
+}
+
+.card-icon{
+    font-size:28px;
+    opacity:.8;
+}
+
+.links{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.links a{
+    color:var(--text);
+    text-decoration:none;
+    padding:10px 12px;
+    border-radius:10px;
+    background:rgba(255,255,255,.03);
+    transition:.15s;
+}
+
+.links a:hover{
+    background:rgba(94,168,255,.15);
+    color:var(--accent);
+}
+
+@media(max-width:1200px){
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:900px){
+
+    .layout{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">Farever Hub</div>
+
+        <div class="timer-card">
+
+            <div class="timer-label">
+                Next Rift
+            </div>
+
+            <div class="timer" id="timer">
+                00:00:00
+            </div>
+
+            <div class="next-reset" id="next-reset">
+                Loading...
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <h1>Farever Resources</h1>
+            <p>Community resources, tools, guides and official links.</p>
+        </div>
+
+        <div class="grid">
+
+            <div class="section-card">
+                <div class="card-header">
+                    <div class="card-title">Social</div>
+                    <div class="card-icon">💬</div>
+                </div>
+
+                <div class="links">
+					<a href="https://www.reddit.com/r/FareverGame/?feedViewType=compactView" target="_blank">Reddit</a>
+                    <a href="https://steamcommunity.com/app/3672400/discussions/0/" target="_blank">Steam Discussions</a>
+                    <a href="https://discord.com/invite/farever" target="_blank">Discord - Farever</a>
+                </div>
+            </div>
+            
+			
+			<div class="section-card">
+                <div class="card-header">
+                    <div class="card-title">Guides</div>
+                    <div class="card-icon">📖</div>
+                </div>
+
+                <div class="links">
+                    <a href="https://farever.wiki/Dungeon_loot:Armour_%26_Weapons" target="_blank">Instance/Boss Drops</a>
+					<a href="https://questlog.gg/farever/en/character-builder" target="_blank">Build Library</a>
+                    <a href="https://steamcommunity.com/app/3672400/guides/" target="_blank">Steam Guides</a>                    
+                </div>
+            </div>
+			
+			
+            <div class="section-card">
+                <div class="card-header">
+                    <div class="card-title">Database</div>
+                    <div class="card-icon">📚</div>
+                </div>
+
+                <div class="links">
+                    <a href="https://farever.wiki/Home" target="_blank">Farever Wiki</a>
+                    <a href="https://fareverdb.com/" target="_blank">Farever DB</a>
+                    <a href="https://questlog.gg/farever/en" target="_blank">QuestLog.gg</a>
+                    <a href="https://metaforge.app/farever" target="_blank">MetaForge</a>
+                </div>
+            </div>
+
+
+
+            <div class="section-card">
+                <div class="card-header">
+                    <div class="card-title">Tools</div>
+                    <div class="card-icon">🛠️</div>
+                </div>
+
+                <div class="links">
+                    <a href="https://metaforge.app/farever/map/siagarta" target="_blank">Interactive Map</a>
+                    <a href="https://metaforge.app/farever/talent-tree" target="_blank">Talent Tree Builder</a>
+                    <a href="https://metaforge.app/farever/server-status" target="_blank">Server Status</a>
+                    <a href="https://www.tickcounter.com/countdown/10686046/farever-ptr-rift-spawn-by-sinizertv" target="_blank">Rift Tracker</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="card-header">
+                    <div class="card-title">Streaming</div>
+                    <div class="card-icon">🎥</div>
+                </div>
+
+                <div class="links">
+                    <a href="https://www.twitch.tv/directory/category/farever" target="_blank">Twitch.tv - Farever Streams</a>
+                    <a href="https://www.twitch.tv/shirogamesofficial" target="_blank">Twitch.tv - shirogamesofficial</a>
+                </div>
+            </div>
+            <div class="section-card">
+                <div class="card-header">
+                    <div class="card-title">Game Links</div>
+                    <div class="card-icon">📰</div>
+                </div>
+
+                <div class="links">
+                    <a href="https://store.steampowered.com/app/3672400/Farever/" target="_blank">Steam Store Page (News & Updates)</a>
+					<a href="https://shirogames.com/" target="_blank">Shiro Games (Developer)</a>
+                </div>
+            </div>
+			
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+function updateCountdown(){
+
+    const now = new Date();
+
+    const next = new Date(now);
+
+    next.setUTCMinutes(0);
+    next.setUTCSeconds(0);
+    next.setUTCMilliseconds(0);
+
+    let nextHour = Math.floor(next.getUTCHours() / 2) * 2 + 2;
+
+    if(nextHour >= 24){
+        next.setUTCDate(next.getUTCDate() + 1);
+        next.setUTCHours(0);
+    } else {
+        next.setUTCHours(nextHour);
+    }
+
+    const diff = next - now;
+
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById("timer").textContent =
+        String(h).padStart(2,"0") + ":" +
+        String(m).padStart(2,"0") + ":" +
+        String(s).padStart(2,"0");
+
+document.getElementById("next-reset").textContent =
+    "Next Rift: " +
+    next.toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZoneName: "short"
+    });
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
